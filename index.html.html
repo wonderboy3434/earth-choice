@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지구 최후의 선택 | 5학년 밸런스 게임</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#dbe3ef;--blue:#2563eb;--green:#15966b;--red:#e45b52;--paper:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(120deg,#14213d,#263d68);color:white;padding:22px max(18px,calc((100vw - 1100px)/2));}
+.kicker{font-size:12px;letter-spacing:.12em;color:#c7d7ff;font-weight:800}h1{font-size:clamp(28px,5vw,48px);margin:8px 0}header p{margin:0;color:#e0e9ff}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px max(14px,calc((100vw - 1100px)/2));background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;background:#e9eef7;color:#24324a}
+nav button.active{background:#172b50;color:white}
+main{max-width:1100px;margin:22px auto;padding:0 16px 60px}.page{display:none}.page.active{display:block}
+.hero{border-radius:22px;padding:24px;color:white;background:linear-gradient(120deg,#20375d,#367c75);margin-bottom:18px}
+.hero h2{font-size:clamp(24px,4vw,36px);margin:0 0 8px}.hero p{line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px #24324a0b}
+.card h3{margin:0 0 12px;font-size:22px}.card p{line-height:1.7}.red{border-top:7px solid var(--red)}.green{border-top:7px solid var(--green)}
+.tag{display:inline-block;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900;background:#edf2fa;color:#34445f}
+ul{padding-left:20px;line-height:1.85;margin-bottom:0}.story{font-size:17px;line-height:1.9}.story strong{color:#1c3768}
+.callout{background:#fff8e7;border:1px solid #f4dfaa;border-radius:15px;padding:15px;line-height:1.7;margin-top:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn.primary{background:#1e3155;color:white}.btn.a{background:#ffebe9;color:#a52c26}.btn.b{background:#e3f7ef;color:#08764f}
+.names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.student{border:1px solid var(--line);border-radius:13px;padding:10px;background:white;text-align:center;font-weight:750;cursor:pointer;min-height:48px}.student.a{background:#fff0ee;border-color:#f3aaa4;color:#a52c26}.student.b{background:#e8f8f1;border-color:#8bd4b7;color:#08764f}.student.c{background:#f0edff;border-color:#c5b9fa;color:#5b45a5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}.stat b{font-size:32px;display:block}.bar{height:18px;border-radius:99px;background:#e8edf5;overflow:hidden;display:flex}.bar span{height:100%}.bar .aa{background:var(--red)}.bar .bb{background:var(--green)}.bar .cc{background:#8b75d7}
+.small{font-size:13px;color:var(--muted);line-height:1.6}.question{font-size:clamp(22px,4vw,34px);font-weight:900;line-height:1.4}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.names{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.story{font-size:16px}nav{position:static}}
+</style>
+</head>
+<body>
+<header><div class="kicker">5학년 특별 토론 · INTERACTIVE BALANCE GAME</div><h1>🌍 지구 최후의 선택</h1><p>돈과 편리함이 넘치는 지구 vs 자연이 살아 숨 쉬는 지구</p></header>
+<nav>
+<button class="active" data-page="intro">게임 시작</button><button data-page="growth">선택 A · 경제성장</button><button data-page="nature">선택 B · 환경 보호</button><button data-page="vote">우리 반 투표</button><button data-page="debate">최종 토론</button>
+</nav>
+<main>
+<section id="intro" class="page active">
+<div class="hero"><h2>외계인이 우리 반에 찾아왔다!</h2><p class="story">어느 날, 외계인 우주선이 학교 운동장에 착륙했다. 외계인은 우리 반 학생들에게 지구의 운명을 결정할 수 있는 능력을 주겠다고 했다.<br><strong>단, 두 가지 지구 중 하나만 선택할 수 있다.</strong> 선택하기 전에 두 세계의 모습을 자세히 살펴보자!</p></div>
+<div class="grid">
+<div class="card red"><span class="tag">선택 A</span><h3>💰 경제성장의 신세계</h3><p class="question">원하는 것을 거의 다 가질 수 있다!</p><ul><li>최신 게임기·휴대폰·컴퓨터</li><li>맛있는 음식과 해외여행</li><li>초대형 놀이공원과 편리한 로봇</li><li>풍족한 돈과 다양한 일자리</li></ul><p><b>대신, 자연환경은 심각하게 파괴된다.</b></p><button class="btn a" onclick="go('growth')">이 세계 살펴보기 →</button></div>
+<div class="card green"><span class="tag">선택 B</span><h3>🌳 환경 보호의 신세계</h3><p class="question">자연이 살아 숨 쉬는 천국!</p><ul><li>맑은 공기와 깨끗한 강·바다</li><li>숲과 야생동물이 가득한 세상</li><li>별이 쏟아지는 밤하늘</li><li>건강하고 아름다운 자연</li></ul><p><b>대신, 돈과 물건이 매우 부족하다.</b></p><button class="btn b" onclick="go('nature')">이 세계 살펴보기 →</button></div>
+</div>
+<div class="callout"><b>게임 규칙</b><br>친구가 어디를 선택하는지 보지 말고 먼저 자기 생각을 정한다. 어느 쪽이든 장점과 대가가 있다. 정답은 없다!</div>
+</section>
+
+<section id="growth" class="page">
+<div class="hero" style="background:linear-gradient(120deg,#792f35,#d66b47)"><div class="kicker">선택 A · 경제성장</div><h2>💰 돈으로 모든 것을 누리는 지구</h2><p>경제가 엄청나게 발전했다. 돈만 있으면 원하는 것을 거의 모두 살 수 있다!</p></div>
+<div class="card"><h3>🎁 우리 반 친구들의 꿈같은 하루</h3><div class="story">
+<p><b>박성현</b>은 최신 게임기와 컴퓨터를 마음껏 산다. 신제품은 다음 날 바로 도착한다.</p>
+<p><b>설한결</b>은 세계 최고의 게임 장비를 갖추고, <b>신하랑</b>은 먹고 싶은 음식을 매일 배달시킨다.</p>
+<p><b>안시환</b>은 세계에서 가장 큰 놀이공원에 매일 무료로 입장하고, <b>오서후</b>는 초대형 수영장을 가진다.</p>
+<p><b>이성민</b>은 최신 장난감과 전자제품을 마음껏 사고, <b>이수찬</b>은 매주 해외여행을 떠난다.</p>
+<p><b>이시율</b>은 대형 쇼핑몰에서 쇼핑하고, <b>전현우</b>는 로봇에게 숙제와 청소를 맡긴다.</p>
+<p><b>최은혁</b>은 매일 햄버거와 피자를 먹고, <b>김단아</b>는 모든 것이 편리한 초고층 아파트에서 산다.</p>
+<p><b>김윤서</b>는 최신 스마트폰과 태블릿을 쓰고, <b>김지율</b>은 유명 가수와 운동선수를 직접 만난다.</p>
+<p><b>단하연</b>은 워터파크와 실내 스키장을 즐기고, <b>배서윤</b>은 매일 새 옷과 신발을 신는다.</p>
+<p><b>신유은</b>은 최고급 호텔에서 휴가를 보내고, <b>양지우</b>는 신상 놀이기구를 가장 먼저 탄다.</p>
+<p><b>오연성</b>은 로봇 자동차를 타고 다니고, <b>원시현</b>은 책과 장난감을 원하는 만큼 갖는다.</p>
+<p><b>윤재인</b>은 신기한 발명품을 체험하고, <b>장소율</b>은 디저트와 아이스크림을 마음껏 먹는다.</p>
+<p><b>조윤경</b>은 멋진 공연과 영화를 매일 즐긴다.</p>
+</div></div>
+<div class="card" style="margin-top:16px;border-top:7px solid #555"><h3>☠️ 그런데 지구가 이렇게 변했다!</h3><div class="story"><p>공장과 발전소가 쉴 새 없이 돌아가고, 물건을 만들고 버리는 일이 반복되면서 지구 환경은 망가졌다.</p><ul><li>하늘은 늘 뿌연 연기로 덮여 파란 하늘을 보기 어렵다.</li><li>숲은 대부분 사라지고 야생동물은 동물원에서만 볼 수 있다.</li><li>강과 바다는 오염되어 물고기가 거의 살지 못한다.</li><li>여름에는 너무 더워 낮에 밖에서 놀기 어렵다.</li><li>깨끗한 물은 비싸고, 미세먼지 때문에 외출할 때 특수 마스크를 써야 한다.</li><li>새소리와 풀벌레 소리는 더 이상 들리지 않는다.</li></ul><p><b>최은혁:</b> "게임기는 최고인데… 밖에서 축구 한 번 못 하네?"</p><p><b>김단아:</b> "창문 열고 싶은데 공기가 너무 나빠!"</p></div></div>
+<div class="callout"><b>핵심 딜레마</b><br>원하는 물건과 편리함은 넘쳐나지만, 건강하게 숨 쉬고 자연에서 뛰어놀 권리를 잃을 수 있다.</div>
+<div class="controls"><button class="btn" onclick="go('intro')">← 처음으로</button><button class="btn b" onclick="go('nature')">반대 세계 보기 →</button></div>
+</section>
+
+<section id="nature" class="page">
+<div class="hero" style="background:linear-gradient(120deg,#07583f,#3b9a70)"><div class="kicker">선택 B · 환경 보호</div><h2>🌳 자연이 살아 숨 쉬는 지구</h2><p>환경을 가장 중요하게 생각한다. 공기도 물도 깨끗하고 숲에는 동물들이 살아간다!</p></div>
+<div class="card"><h3>🌿 우리 반 친구들의 꿈같은 하루</h3><div class="story">
+<p><b>박성현</b>은 매일 맑은 공기를 마시며 숲속에서 뛰어논다.</p>
+<p><b>설한결</b>은 계곡에서 물고기와 다슬기를 관찰하고, <b>신하랑</b>은 숲에서 다람쥐와 토끼를 만난다.</p>
+<p><b>안시환</b>은 밤마다 별이 쏟아지는 하늘을 보고, <b>오서후</b>는 깨끗한 강에서 물놀이를 한다.</p>
+<p><b>이성민</b>은 바닷가에서 돌고래와 바다거북을 관찰하고, <b>이수찬</b>은 울창한 숲에서 캠핑한다.</p>
+<p><b>이시율</b>은 꽃과 나비가 가득한 들판에서 뛰놀고, <b>전현우</b>는 맑은 계곡물을 마신다.</p>
+<p><b>최은혁</b>은 신선한 과일을 먹고, <b>김단아</b>는 창문을 열어 새소리와 풀 냄새를 맡는다.</p>
+<p><b>김윤서</b>는 깨끗한 바다에서 물고기를 관찰하고, <b>김지율</b>은 멸종 위기 동물들이 살아가는 모습을 직접 본다.</p>
+<p><b>단하연</b>은 꽃밭에서 사진을 찍고, <b>배서윤</b>은 맑은 공기 속에서 자전거를 탄다.</p>
+<p><b>신유은</b>은 쓰레기 없는 공원에서 놀고, <b>양지우</b>는 밤하늘의 은하수를 관찰한다.</p>
+<p><b>오연성</b>은 숲속 생태 체험장에서 동물을 만나고, <b>원시현</b>은 깨끗한 바닷가에서 조개와 게를 관찰한다.</p>
+<p><b>윤재인</b>은 텃밭에서 직접 키운 채소를 먹고, <b>장소율</b>은 아름다운 자연 속을 산책한다.</p>
+<p><b>조윤경</b>은 맑은 공기와 깨끗한 물이 있는 건강한 환경에서 살아간다.</p>
+</div></div>
+<div class="card" style="margin-top:16px;border-top:7px solid #555"><h3>💸 그런데 생활은 이렇게 변했다!</h3><div class="story"><p>환경을 지키기 위해 공장과 산업시설을 크게 줄이고, 물건을 만들고 소비하는 일도 제한했다. 그 결과 경제가 매우 어려워졌다.</p><ul><li>새 휴대폰을 사려면 10년을 기다려야 한다.</li><li>게임기와 컴퓨터가 너무 비싸 대부분의 집에 없다.</li><li>피자와 치킨은 아주 특별한 날에만 먹을 수 있다.</li><li>자동차는 매우 비싸 대부분 자전거를 타거나 걸어 다닌다.</li><li>놀이공원과 대형 쇼핑몰은 거의 없다.</li><li>학교 컴퓨터가 부족해 한 대를 여러 명이 순서대로 사용한다.</li><li>새 옷과 신발을 사기 어려워 오래된 것을 고쳐 입는다.</li><li>일자리가 부족해 경제적으로 힘든 가정이 많다.</li></ul><p><b>전현우:</b> "최신 게임기 사고 싶은데…"</p><p><b>이성민:</b> "우리 반에서 한 대만 사서 돌아가면서 쓰자."</p><p><b>최은혁:</b> "치킨 한 달에 한 번만 먹으면 안 돼?"</p></div></div>
+<div class="callout"><b>핵심 딜레마</b><br>자연과 건강은 지킬 수 있지만, 물건과 일자리와 편리한 생활이 부족해질 수 있다.</div>
+<div class="controls"><button class="btn" onclick="go('intro')">← 처음으로</button><button class="btn a" onclick="go('growth')">반대 세계 보기 →</button></div>
+</section>
+
+<section id="vote" class="page">
+<div class="hero"><h2>🗳️ 우리 반 최종 투표</h2><p>학생 이름을 눌러 선택을 기록하세요. 다시 누르면 선택이 바뀝니다. (교사가 화면에서 집계하는 방식)</p></div>
+<div class="stats"><div class="stat"><span>💰 경제성장</span><b id="countA">0</b><small>명</small></div><div class="stat"><span>🌳 환경 보호</span><b id="countB">0</b><small>명</small></div><div class="stat"><span>🤔 제3의 방법</span><b id="countC">0</b><small>명</small></div></div>
+<div class="bar"><span class="aa" id="barA" style="width:0%"></span><span class="bb" id="barB" style="width:0%"></span><span class="cc" id="barC" style="width:0%"></span></div>
+<p class="small">이름을 한 번 누르면 경제성장(A), 두 번 누르면 환경 보호(B), 세 번 누르면 제3의 방법(C), 네 번 누르면 미선택으로 돌아갑니다.</p>
+<div class="controls"><button class="btn a" onclick="setAll('A')">모두 A로</button><button class="btn b" onclick="setAll('B')">모두 B로</button><button class="btn" onclick="clearVotes()">투표 초기화</button><button class="btn primary" onclick="window.print()">투표 결과 인쇄</button></div>
+<div id="names" class="names" style="margin-top:16px"></div>
+<p class="small" id="progress"></p>
+</section>
+
+<section id="debate" class="page">
+<div class="hero"><h2>🏁 최종 토론 : 세 번째 지구를 만들 수 있을까?</h2><p>외계인이 마지막으로 말했다. "너희에게는 세 번째 선택지도 있다. 경제성장과 환경 보호를 모두 어느 정도 달성할 방법을 찾아내면 된다!"</p></div>
+<div class="card"><h3>💡 우리 반 토론 미션</h3><ol class="story"><li>경제성장을 선택한 친구는 환경 보호를 선택한 친구의 걱정을 이해해 보자.</li><li>환경 보호를 선택한 친구는 경제성장을 선택한 친구의 걱정을 이해해 보자.</li><li>두 가지를 모두 지킬 수 있는 방법을 세 가지 생각해 보자.</li><li>우리 반이 선택할 '세 번째 지구'의 규칙을 만들어 보자.</li></ol></div>
+<div class="grid" style="margin-top:16px"><div class="card red"><h3>경제성장 측에 질문</h3><p>돈과 물건이 아무리 많아도 깨끗한 물과 공기가 없다면 행복할까?</p></div><div class="card green"><h3>환경 보호 측에 질문</h3><p>자연은 깨끗하지만 일자리와 소득이 부족하다면 모두가 행복할까?</p></div></div>
+<div class="callout"><b>마지막 한마디</b><br>경제성장과 환경 보호는 반드시 서로 싸워야 할까? 기술을 발전시키면서 오염을 줄이고, 자연을 지키면서도 일자리를 만들 방법은 없을까?</div>
+<div class="controls"><button class="btn primary" onclick="go('vote')">우리 반 투표 결과 다시 보기</button><button class="btn" onclick="go('intro')">처음부터 다시</button></div>
+</section>
+</main>
+<footer>지구 최후의 선택 · 우리 반의 생각으로 더 나은 미래를 만들어요.</footer>
+<script>
+const students=["박성현","설한결","신하랑","안시환","오서후","이성민","이수찬","이시율","전현우","최은혁","김단아","김윤서","김지율","단하연","배서윤","신유은","양지우","오연성","원시현","윤재인","장소율","조윤경"];
+const votes={};
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='vote')renderVotes()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function cycle(name){const order=[undefined,'A','B','C'];let i=order.indexOf(votes[name]);votes[name]=order[(i+1)%order.length];if(!votes[name])delete votes[name];renderVotes()}
+function setAll(v){students.forEach(n=>votes[n]=v);renderVotes()}
+function clearVotes(){students.forEach(n=>delete votes[n]);renderVotes()}
+function renderVotes(){
+ const counts={A:0,B:0,C:0};students.forEach(n=>{if(votes[n])counts[votes[n]]++});
+ document.getElementById('countA').textContent=counts.A;document.getElementById('countB').textContent=counts.B;document.getElementById('countC').textContent=counts.C;
+ const total=students.length;['A','B','C'].forEach(k=>document.getElementById('bar'+k).style.width=(counts[k]/total*100)+'%');
+ const names=document.getElementById('names');names.innerHTML='';
+ students.forEach(n=>{const b=document.createElement('button');b.className='student '+(votes[n]||'');b.textContent=n+(votes[n]?' · '+votes[n]:'');b.onclick=()=>cycle(n);names.appendChild(b)});
+ document.getElementById('progress').textContent='선택 완료 '+(counts.A+counts.B+counts.C)+'명 / 전체 '+total+'명';
+}
+renderVotes();
+</script>
+</body></html>
